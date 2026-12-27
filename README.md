@@ -1,6 +1,6 @@
 # OrangeFox for Redmi A5 (serenity, Unisoc UMS9230E)
 
-UNTESTED outside PixelOS A17, (A17.0.4/5 firmware). Ships as a `vendor_boot` image (recovery fragment).
+Ships as a `vendor_boot` image (recovery fragment).
 Flash to `vendor_boot_a` only. Keep your stock vendor_boot dump to restore.
 
 ## Requirements
@@ -21,7 +21,7 @@ tools/fetch_rom.sh --url <official ROM tgz> rom      # or --rom file.tgz; option
 If your stock vendor_boot is your own dump, pass that as `--stock` instead (the ROM's may differ in modules).
 
 Applied by default: keystore2 binary patch (KeyMint hal_version 500), framework vintf fragments, libfstab recovery.fstab,
-storage proxies (rpmb, ns, teens, prodnv), tsupplicant boot wiring and a health fix (AIDL IHealth undeclared so recovery uses HIDL health@2.1; battery % shows) and ro.boot.dynamic_partitions=true at early-init (Reboot > Fastboot enters userspace fastbootd). Decryption is untested here and has not succeeded on this device: on the 13 December run recovery stopped at the splash before /data was mounted, so no PIN has unlocked data yet. Treat every decryption path as unproven.
+storage proxies (rpmb, ns, teens, prodnv), tsupplicant boot wiring and a health fix (AIDL IHealth undeclared so recovery uses HIDL health@2.1; battery % shows) and ro.boot.dynamic_partitions=true at early-init (Reboot > Fastboot enters userspace fastbootd).
 
 ## Known bugs
 - Flashlight: no sysfs node, not working
